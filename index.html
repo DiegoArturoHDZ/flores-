@@ -5,12 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <title>Ramo de Tulipanes Rosas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
 <style>
   :root { color-scheme: dark; --bg: #000; box-sizing: border-box; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
-  html, body { height: 100%; margin: 0; background: var(--bg); overflow: hidden; }
+  html, body { min-height: 100%; margin: 0; background: var(--bg); overflow-x: hidden; }
   canvas { position: fixed; inset: 0; width: 100%; height: 100%; }
-  main { position: relative; height: 100%; display: flex; align-items: center; justify-content: center; }
-  svg { width: min(94vw, 64vh); height: auto; overflow: visible; }
+  main { position: relative; min-height: 100vh; min-height: 100dvh; box-sizing: border-box; padding: 3vh 7vw 5vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2vh; }
+  svg { width: min(72vw, 36vh); height: auto; overflow: visible; flex: none; }
+
+  .msg { margin: 0; max-width: 20em; text-align: center; font-family: 'Great Vibes', 'Snell Roundhand', 'Apple Chancery', cursive;
+         font-size: clamp(1.5rem, 6.4vw, 2.3rem); line-height: 1.45; color: #ffd9ea;
+         text-shadow: 0 0 14px rgba(255,105,180,.55), 0 0 32px rgba(255,105,180,.25);
+         opacity: 0; animation: fadein 2.6s ease 3s forwards; }
+  @keyframes fadein { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 
   .bouquet { transform-box: view-box; transform-origin: 200px 470px;
              animation: grow 3.4s cubic-bezier(.2,.8,.2,1) both, sway 7s ease-in-out 3.4s infinite; }
@@ -20,7 +29,7 @@
   .halo { animation: pulse 3.6s ease-in-out infinite; animation-delay: calc(var(--i) * .45s); }
   @keyframes pulse { 0%,100% { opacity: .45; } 50% { opacity: 1; } }
 
-  @media (prefers-reduced-motion: reduce) { .bouquet, .halo { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { .bouquet, .halo { animation: none; } .msg { animation: none; opacity: 1; } }
 </style>
 </head>
 <body>
@@ -96,6 +105,7 @@
     <g transform="translate(284,300) rotate(28) scale(1.1)"><g class="halo" style="--i:6"><circle cy="-32" r="52" fill="url(#halo)"/></g><use href="#tulip"/></g>
   </g>
 </svg>
+<p class="msg">Sé que quizás no esté contigo cuando veas esto, pero quiero darte estas flores, unas flores que puedas ver cuando quieras y que nunca se marchitarán, igual que el amor que tengo hacia ti.</p>
 </main>
 
 <script>
